@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Rupiah</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 20px;
+}
+
+.menu {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.menu button {
+    flex: 1;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 11px 5px;
+    font-size: 13px;
+}
+
+.menu button.aktif {
+    background: #2563eb;
+    color: white;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #334155;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.reset {
+    margin-top: 12px;
+    background: #64748b;
+}
+
+.hasil {
+    margin-top: 20px;
+    padding: 18px;
+    background: #eff6ff;
+    border-radius: 10px;
+    text-align: center;
+    display: none;
+    overflow-wrap: anywhere;
+}
+
+.hasil h2 {
+    color: #1d4ed8;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.hasil p {
+    color: #475569;
+}
+
+.error {
+    color: #dc2626;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.menu-content {
+    display: none;
+}
+
+.menu-content.aktif {
+    display: block;
+}
+
+.salin {
+    margin-top: 12px;
+    background: #16a34a;
+}
+
+.deskripsi {
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.detail-pajak {
+    text-align: left;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #bfdbfe;
+}
+
+.detail-pajak p {
+    margin-bottom: 10px;
+}
+
+.total-pajak {
+    background: #dbeafe;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.total-pajak h2 {
+    margin-bottom: 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Kalkulator Rupiah</h1>
+
+<!-- MENU NAVIGASI -->
+
+<div class="menu">
+
+    <button class="aktif"
+    onclick="bukaMenu('persen', this)">
+        Persentase
+    </button>
+
+    <button
+    onclick="bukaMenu('terbilang', this)">
+        Terbilang
+    </button>
+
+    <button
+    onclick="bukaMenu('pajak', this)">
+        Pajak
+    </button>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- MENU PERSENTASE -->
+<!-- ========================= -->
+
+<div id="persen" class="menu-content aktif">
+
+    <p class="deskripsi">
+        Kalkulator Perhitungan Persentase
+    </p>
+
+    <label>Masukkan Angka</label>
+
+    <input type="text"
+    id="angka"
+    placeholder="Contoh: 405.665.000"
+    inputmode="numeric">
+
+    <label>Masukkan Persentase (%)</label>
+
+    <input type="number"
+    id="nilaiPersen"
+    placeholder="Contoh: 3"
+    step="any">
+
+    <button onclick="hitungPersen()">
+        Hitung Persentase
+    </button>
+
+    <div class="hasil" id="hasilPersen">
+
+        <p>Hasil Perhitungan:</p>
+
+        <h2 id="nilaiHasil"></h2>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- MENU TERBILANG -->
+<!-- ========================= -->
+
+<div id="terbilang" class="menu-content">
+
+    <p class="deskripsi">
+        Ubah angka menjadi tulisan dalam mata uang rupiah.
+    </p>
+
+    <label>Masukkan Nominal Rupiah</label>
+
+    <input
+    type="text"
+    id="nominal"
+    placeholder="Contoh: 405.665.000,75"
+    inputmode="decimal"
+    autocomplete="off">
+
+    <button onclick="hitungTerbilang()">
+        Ubah Menjadi Terbilang
+    </button>
+
+    <div class="hasil" id="hasilTerbilang">
+
+        <p>Nominal:</p>
+
+        <h2 id="nominalHasil"></h2>
+
+        <br>
+
+        <p>Terbilang:</p>
+
+        <h2 id="teksTerbilang"></h2>
+
+        <button class="salin"
+        onclick="salinTerbilang()">
+            Salin Terbilang
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- MENU KALKULATOR PAJAK -->
+<!-- ========================= -->
+
+<div id="pajak" class="menu-content">
+
+    <p class="deskripsi">
+        Hitung nilai pajak dan total pembayaran.
+    </p>
+
+    <label>Harga Sebelum Pajak (Rp)</label>
+
+    <input
+    type="text"
+    id="hargaPajak"
+    placeholder="Contoh: 10.000.000"
+    inputmode="numeric">
+
+    <label>Persentase Pajak (%)</label>
+
+    <input
+    type="number"
+    id="persenPajak"
+    placeholder="Contoh: 11"
+    min="0"
+    max="100"
+    step="any">
+
+    <button onclick="hitungPajak()">
+        Hitung Pajak
+    </button>
+
+    <div class="hasil" id="hasilPajak">
+
+        <p>Harga Sebelum Pajak:</p>
+
+        <h2 id="hargaAwal"></h2>
+
+        <div class="detail-pajak">
+
+            <p>Persentase Pajak:</p>
+
+            <h2 id="persenHasil"></h2>
+
+            <p>Nilai Pajak:</p>
+
+            <h2 id="nilaiPajak"></h2>
+
+        </div>
+
+        <div class="total-pajak">
+
+            <p>Total Setelah Pajak:</p>
+
+            <h2 id="totalPajak"></h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<p class="error" id="error"></p>
+
+<button class="reset" onclick="resetForm()">
+    Reset
+</button>
+
+</div>
+
+
+<script>
+
+// ============================
+// MENU NAVIGASI
+// ============================
+
+function bukaMenu(menu, tombol) {
+
+    document.querySelectorAll(".menu-content")
+    .forEach(item => item.classList.remove("aktif"));
+
+    document.querySelectorAll(".menu button")
+    .forEach(item => item.classList.remove("aktif"));
+
+    document.getElementById(menu).classList.add("aktif");
+
+    tombol.classList.add("aktif");
+
+    resetForm();
+
+}
+
+
+// ============================
+// FORMAT ANGKA RIBUAN
+// ============================
+
+function formatRibuan(angka) {
+
+    return angka.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+}
+
+
+// ============================
+// FUNGSI FORMAT INPUT UANG
+// ============================
+
+function formatInputUang(input) {
+
+    let angka = input.value.replace(/\D/g, "");
+
+    input.value = formatRibuan(angka);
+
+}
+
+
+// ============================
+// INPUT PERSENTASE
+// ============================
+
+document.getElementById("angka")
+.addEventListener("input", function() {
+
+    formatInputUang(this);
+
+});
+
+
+// ============================
+// KALKULATOR PERSENTASE
+// ============================
+
+function hitungPersen() {
+
+    let angka = document.getElementById("angka").value;
+    let persen = document.getElementById("nilaiPersen").value;
+
+    let error = document.getElementById("error");
+    let hasilBox = document.getElementById("hasilPersen");
+
+    if (angka === "" || persen === "") {
+
+        error.textContent = "Mohon isi semua kolom!";
+        hasilBox.style.display = "none";
+
+        return;
+    }
+
+    angka = Number(angka.replace(/\./g, ""));
+    persen = Number(persen);
+
+    if (!Number.isFinite(angka) ||
+        !Number.isFinite(persen) ||
+        angka < 0 || persen < 0) {
+
+        error.textContent = "Angka tidak valid!";
+        hasilBox.style.display = "none";
+
+        return;
+    }
+
+    let hasil = angka * persen / 100;
+
+    document.getElementById("nilaiHasil")
+    .textContent = hasil.toLocaleString("id-ID", {
+        maximumFractionDigits: 10
+    });
+
+    hasilBox.style.display = "block";
+
+    error.textContent = "";
+
+}
+
+
+// ============================
+// INPUT TERBILANG RUPIAH
+// ============================
+
+document.getElementById("nominal")
+.addEventListener("input", function() {
+
+    let nilai = this.value.replace(/[^\d,]/g, "");
+
+    let bagian = nilai.split(",");
+
+    if (bagian.length > 2) {
+
+        nilai = bagian[0] + "," + bagian.slice(1).join("");
+
+        bagian = nilai.split(",");
+
+    }
+
+    let angka = bagian[0].replace(/\D/g, "");
+
+    angka = formatRibuan(angka);
+
+    if (bagian.length > 1) {
+
+        nilai = angka + "," +
+        bagian[1].replace(/\D/g, "").slice(0, 2);
+
+    } else {
+
+        nilai = angka;
+
+    }
+
+    this.value = nilai;
+
+});
+
+
+// ============================
+// FUNGSI ANGKA MENJADI KATA
+// ============================
+
+function angkaKeKata(angka) {
+
+    const satuan = [
+        "", "satu", "dua", "tiga", "empat",
+        "lima", "enam", "tujuh", "delapan",
+        "sembilan", "sepuluh", "sebelas"
+    ];
+
+    if (angka < 12) {
+        return satuan[angka];
+    }
+
+    if (angka < 20) {
+        return angkaKeKata(angka - 10) + " belas";
+    }
+
+    if (angka < 100) {
+        return angkaKeKata(Math.floor(angka / 10))
+        + " puluh " + angkaKeKata(angka % 10);
+    }
+
+    if (angka < 200) {
+        return "seratus " + angkaKeKata(angka - 100);
+    }
+
+    if (angka < 1000) {
+        return angkaKeKata(Math.floor(angka / 100))
+        + " ratus " + angkaKeKata(angka % 100);
+    }
+
+    if (angka < 2000) {
+        return "seribu " + angkaKeKata(angka - 1000);
+    }
+
+    if (angka < 1000000) {
+        return angkaKeKata(Math.floor(angka / 1000))
+        + " ribu " + angkaKeKata(angka % 1000);
+    }
+
+    if (angka < 1000000000) {
+        return angkaKeKata(Math.floor(angka / 1000000))
+        + " juta " + angkaKeKata(angka % 1000000);
+    }
+
+    if (angka < 1000000000000) {
+        return angkaKeKata(Math.floor(angka / 1000000000))
+        + " miliar " + angkaKeKata(angka % 1000000000);
+    }
+
+    if (angka < 1000000000000000) {
+        return angkaKeKata(Math.floor(angka / 1000000000000))
+        + " triliun " + angkaKeKata(angka % 1000000000000);
+    }
+
+    return "Angka terlalu besar";
+
+}
+
+
+// ============================
+// HITUNG TERBILANG RUPIAH
+// ============================
+
+function hitungTerbilang() {
+
+    let input = document.getElementById("nominal").value;
+
+    let error = document.getElementById("error");
+
+    let hasilBox = document.getElementById("hasilTerbilang");
+
+    if (input.trim() === "") {
+
+        error.textContent = "Masukkan nominal terlebih dahulu!";
+
+        hasilBox.style.display = "none";
+
+        return;
+
+    }
+
+    let bagian = input.split(",");
+
+    let rupiah = bagian[0].replace(/\./g, "");
+
+    let sen = bagian[1] || "0";
+
+    if (!/^\d+$/.test(rupiah)) {
+
+        error.textContent = "Nominal rupiah tidak valid!";
+
+        hasilBox.style.display = "none";
+
+        return;
+
+    }
+
+    if (sen.length === 1) {
+        sen += "0";
+    }
+
+    sen = Number(sen);
+
+    let nilai = BigInt(rupiah);
+
+    if (nilai < 0n ||
+        nilai > 999999999999999n) {
+
+        error.textContent =
+        "Nominal maksimal 999.999.999.999.999!";
+
+        hasilBox.style.display = "none";
+
+        return;
+
+    }
+
+    if (sen < 0 || sen > 99) {
+
+        error.textContent = "Nilai sen tidak valid!";
+
+        hasilBox.style.display = "none";
+
+        return;
+
+    }
+
+    let hasil = "";
+
+    if (nilai > 0n) {
+
+        hasil += angkaKeKata(Number(nilai)).trim() + " rupiah";
+
+    } else {
+
+        hasil += "nol rupiah";
+
+    }
+
+    if (sen > 0) {
+
+        hasil += " " + angkaKeKata(sen).trim() + " sen";
+
+    }
+
+    hasil = hasil.replace(/\s+/g, " ").trim();
+
+    document.getElementById("nominalHasil")
+    .textContent = "Rp" + Number(nilai).toLocaleString("id-ID")
+    + (sen > 0 ? "," + String(sen).padStart(2, "0") : "");
+
+    document.getElementById("teksTerbilang")
+    .textContent = hasil.charAt(0).toUpperCase() + hasil.slice(1);
+
+    hasilBox.style.display = "block";
+
+    error.textContent = "";
+
+}
+
+
+// ============================
+// INPUT KALKULATOR PAJAK
+// ============================
+
+document.getElementById("hargaPajak")
+.addEventListener("input", function() {
+
+    formatInputUang(this);
+
+});
+
+
+// ============================
+// KALKULATOR PAJAK
+// ============================
+
+function hitungPajak() {
+
+    let harga = document.getElementById("hargaPajak").value;
+
+    let persen = document.getElementById("persenPajak").value;
+
+    let error = document.getElementById("error");
+
+    let hasilBox = document.getElementById("hasilPajak");
+
+    // Memeriksa input kosong
+
+    if (harga === "" || persen === "") {
+
+        error.textContent = "Mohon isi semua kolom pajak!";
+
+        hasilBox.style.display = "none";
+
+        return;
+
+    }
+
+    // Mengubah format angka menjadi Number
+
+    harga = Number(harga.replace(/\./g, ""));
+
+    persen = Number(persen);
+
+    // Memeriksa angka tidak valid
+
+    if (!Number.isFinite(harga) ||
+        !Number.isFinite(persen) ||
+        harga < 0 ||
+        persen < 0 ||
+        persen > 100) {
+
+        error.textContent = "Masukkan nominal dan pajak yang valid (0–100%)!";
+
+        hasilBox.style.display = "none";
+
+        return;
+
+    }
+
+    // Menghitung nilai pajak
+
+    let pajak = harga * persen / 100;
+
+    // Menghitung total harga setelah pajak
+
+    let total = harga + pajak;
+
+    // Menampilkan hasil
+
+    document.getElementById("hargaAwal")
+    .textContent = "Rp" + harga.toLocaleString("id-ID");
+
+    document.getElementById("persenHasil")
+    .textContent = persen + "%";
+
+    document.getElementById("nilaiPajak")
+    .textContent = "Rp" + pajak.toLocaleString("id-ID", {
+        maximumFractionDigits: 2
+    });
+
+    document.getElementById("totalPajak")
+    .textContent = "Rp" + total.toLocaleString("id-ID", {
+        maximumFractionDigits: 2
+    });
+
+    hasilBox.style.display = "block";
+
+    error.textContent = "";
+
+}
+
+
+// ============================
+// SALIN TERBILANG
+// ============================
+
+function salinTerbilang() {
+
+    let teks = document.getElementById("teksTerbilang").textContent;
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+        navigator.clipboard.writeText(teks)
+        .then(() => alert("Terbilang berhasil disalin!"))
+        .catch(() => salinManual(teks));
+
+    } else {
+
+        salinManual(teks);
+
+    }
+
+}
+
+
+function salinManual(teks) {
+
+    let area = document.createElement("textarea");
+
+    area.value = teks;
+
+    document.body.appendChild(area);
+
+    area.select();
+
+    document.execCommand("copy");
+
+    area.remove();
+
+    alert("Terbilang berhasil disalin!");
+
+}
+
+
+// ============================
+// RESET FORM
+// ============================
+
+function resetForm() {
+
+    document.getElementById("angka").value = "";
+
+    document.getElementById("nilaiPersen").value = "";
+
+    document.getElementById("nominal").value = "";
+
+    document.getElementById("hargaPajak").value = "";
+
+    document.getElementById("persenPajak").value = "";
+
+    document.getElementById("hasilPersen").style.display = "none";
+
+    document.getElementById("hasilTerbilang").style.display = "none";
+
+    document.getElementById("hasilPajak").style.display = "none";
+
+    document.getElementById("error").textContent = "";
+
+}
+
+</script>
+
+</body>
+  </html>
+  
